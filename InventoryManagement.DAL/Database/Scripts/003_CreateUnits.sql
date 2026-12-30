@@ -1,0 +1,15 @@
+USE InventoryManagementDB;
+GO
+
+CREATE TABLE Units
+(
+    UnitId INT IDENTITY(1,1) PRIMARY KEY,
+    UnitName NVARCHAR(50) NOT NULL,
+    UnitSymbol NVARCHAR(20) NOT NULL,
+    IsActive BIT NOT NULL DEFAULT 1,
+    CreatedAt DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+
+    CONSTRAINT UQ_Units_UnitName UNIQUE (UnitName),
+    CONSTRAINT UQ_Units_UnitSymbol UNIQUE (UnitSymbol)
+);
+GO
