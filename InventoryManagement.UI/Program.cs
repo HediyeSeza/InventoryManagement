@@ -11,7 +11,9 @@ namespace InventoryManagement.UI
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            var productService = new InventoryManagement.BLL.Products.ProductService();
+            var productLookupService = new InventoryManagement.BLL.Products.ProductLookupService();
+            Application.Run(new ProductsForm(productService, productLookupService));
         }
     }
 }

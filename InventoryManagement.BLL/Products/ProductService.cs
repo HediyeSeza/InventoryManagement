@@ -1,6 +1,7 @@
 using InventoryManagement.DAL.Infrastructure;
-using InventoryManagement.DAL.Models;
 using InventoryManagement.DAL.Repositories;
+using ProductData = InventoryManagement.DAL.Models.ProductData;
+using ProductEntity = InventoryManagement.DAL.Models.Product;
 
 namespace InventoryManagement.BLL.Products;
 
@@ -21,43 +22,48 @@ public sealed class ProductService : IProductService
         _productRepository = productRepository ?? throw new ArgumentNullException(nameof(productRepository));
     }
 
-    public Task<IReadOnlyList<Product>> GetAllAsync(CancellationToken cancellationToken = default) =>
-        _productRepository.GetAllAsync(cancellationToken);
+    public async Task<IReadOnlyList<ProductDto>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        var products = await _productRepository.GetAllAsync(cancellationToken);
+        return products.Select(ToDto).ToArray();
+    }
 
-    public Task<Product?> GetByIdAsync(
+    public async Task<ProductDto?> GetByIdAsync(
         int productId,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(productId);
-        return _productRepository.GetByIdAsync(productId, cancellationToken);
+        var product = await _productRepository.GetByIdAsync(productId, cancellationToken);
+        return product is null ? null : ToDto(product);
     }
 
-    public Task<IReadOnlyList<Product>> SearchAsync(
+    public async Task<IReadOnlyList<ProductDto>> SearchAsync(
         string searchText,
         CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(searchText))
         {
-            return Task.FromResult<IReadOnlyList<Product>>(Array.Empty<Product>());
+            return Array.Empty<ProductDto>();
         }
 
-        return _productRepository.SearchAsync(searchText.Trim(), cancellationToken);
+        var products = await _productRepository.SearchAsync(searchText.Trim(), cancellationToken);
+        return products.Select(ToDto).ToArray();
     }
 
-    public Task<int> AddAsync(ProductData product, CancellationToken cancellationToken = default)
+    public Task<int> AddAsync(ProductInput product, CancellationToken cancellationToken = default)
     {
         ValidateProduct(product);
-        return _productRepository.AddAsync(product, cancellationToken);
+        return _productRepository.AddAsync(ToData(product), cancellationToken);
     }
 
     public Task<bool> UpdateAsync(
         int productId,
-        ProductData product,
+        ProductInput product,
         CancellationToken cancellationToken = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(productId);
         ValidateProduct(product);
-        return _productRepository.UpdateAsync(productId, product, cancellationToken);
+        return _productRepository.UpdateAsync(productId, ToData(product), cancellationToken);
     }
 
     public Task<bool> DeactivateAsync(int productId, CancellationToken cancellationToken = default)
@@ -66,7 +72,28 @@ public sealed class ProductService : IProductService
         return _productRepository.DeactivateAsync(productId, cancellationToken);
     }
 
-    private static void ValidateProduct(ProductData product)
+    private static ProductDto ToDto(ProductEntity product) => new(
+        product.ProductId,
+        product.ProductCode,
+        product.ProductName,
+        product.CategoryId,
+        product.CategoryName,
+        product.UnitId,
+        product.UnitName,
+        product.Description,
+        product.MinStockLevel,
+        product.IsActive,
+        product.CreatedAt);
+
+    private static ProductData ToData(ProductInput product) => new(
+        product.ProductCode.Trim(),
+        product.ProductName.Trim(),
+        product.CategoryId,
+        product.UnitId,
+        string.IsNullOrWhiteSpace(product.Description) ? null : product.Description.Trim(),
+        product.MinStockLevel);
+
+    private static void ValidateProduct(ProductInput product)
     {
         ArgumentNullException.ThrowIfNull(product);
 

@@ -10,7 +10,7 @@ public sealed class SqlConnectionFactory
     public const string ConnectionStringEnvironmentVariable =
         "INVENTORYMANAGEMENT_SQLSERVER_CONNECTION_STRING";
 
-    private readonly string _connectionString;
+    private readonly string? _connectionString;
 
     public SqlConnectionFactory()
         : this(Environment.GetEnvironmentVariable(ConnectionStringEnvironmentVariable))
@@ -19,19 +19,22 @@ public sealed class SqlConnectionFactory
 
     public SqlConnectionFactory(string? connectionString)
     {
-        if (string.IsNullOrWhiteSpace(connectionString))
+        _connectionString = connectionString;
+    }
+
+    public SqlConnection CreateConnection()
+    {
+        if (string.IsNullOrWhiteSpace(_connectionString))
         {
             throw new InvalidOperationException(
                 $"Set the {ConnectionStringEnvironmentVariable} environment variable before using the SQL Server data access layer.");
         }
 
-        var builder = new SqlConnectionStringBuilder(connectionString)
+        var builder = new SqlConnectionStringBuilder(_connectionString)
         {
             PersistSecurityInfo = false
         };
 
-        _connectionString = builder.ConnectionString;
+        return new SqlConnection(builder.ConnectionString);
     }
-
-    public SqlConnection CreateConnection() => new(_connectionString);
 }
