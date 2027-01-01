@@ -5,5 +5,6 @@
   </Folder>
   <Project Path="InventoryManagement.BLL/InventoryManagement.BLL.csproj" />
   <Project Path="InventoryManagement.DAL/InventoryManagement.DAL.csproj" />
+  <Project Path="InventoryManagement.Tests/InventoryManagement.Tests.csproj" />
   <Project Path="InventoryManagement.UI/InventoryManagement.UI.csproj" />
 </Solution>
