@@ -3,7 +3,7 @@
     <File Path=".gitignore" />
     <File Path="README.md" />
   </Folder>
-  <Project Path="D:/Curse/C#/First section/InventoryManagement.UI/InventoryManagement.BLL/InventoryManagement.BLL.csproj" />
-  <Project Path="D:/Curse/C#/First section/InventoryManagement.UI/InventoryManagement.DAL/InventoryManagement.DAL.csproj" />
-  <Project Path="D:/Curse/C#/First section/InventoryManagement.UI/InventoryManagement.UI/InventoryManagement.UI.csproj" />
+  <Project Path="InventoryManagement.BLL/InventoryManagement.BLL.csproj" />
+  <Project Path="InventoryManagement.DAL/InventoryManagement.DAL.csproj" />
+  <Project Path="InventoryManagement.UI/InventoryManagement.UI.csproj" />
 </Solution>

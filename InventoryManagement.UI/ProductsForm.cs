@@ -468,7 +468,20 @@ public sealed class ProductsForm : Form
         _unitComboBox.SelectedIndex = -1;
         _saveButton.Text = "ثبت کالای جدید";
         _deactivateButton.Enabled = false;
-        _productsGrid.ClearSelection();
+
+        // Clearing the grid raises SelectionChanged; suppress it so the previous product is not loaded back.
+        var wasBindingProducts = _bindingProducts;
+        _bindingProducts = true;
+        try
+        {
+            _productsGrid.ClearSelection();
+            _productsGrid.CurrentCell = null;
+        }
+        finally
+        {
+            _bindingProducts = wasBindingProducts;
+        }
+
         _productCodeTextBox.Focus();
     }
 
