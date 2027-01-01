@@ -57,6 +57,7 @@ public sealed class ProductRepository : IProductRepository
         CancellationToken cancellationToken = default)
     {
         var sql = ProductSelect + """
+
             WHERE CHARINDEX(@SearchText, p.ProductName) > 0
                OR CHARINDEX(@SearchText, p.ProductCode) > 0
             ORDER BY p.ProductName, p.ProductCode;
