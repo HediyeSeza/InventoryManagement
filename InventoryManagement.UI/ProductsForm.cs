@@ -567,6 +567,12 @@ public sealed class ProductsForm : Form
         button.Margin = new Padding(5, 2, 5, 2);
     }
 
-    private void ShowMessage(string message, string title, MessageBoxIcon icon = MessageBoxIcon.Information) =>
-        MessageBox.Show(this, message, title, MessageBoxButtons.OK, icon);
+    private void ShowMessage(string message, string title, MessageBoxIcon icon = MessageBoxIcon.Information)
+    {
+        // The form can be closed from MainForm while a database operation is still waiting.
+        if (!IsDisposed)
+        {
+            MessageBox.Show(this, message, title, MessageBoxButtons.OK, icon);
+        }
+    }
 }

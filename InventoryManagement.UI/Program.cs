@@ -13,7 +13,9 @@ namespace InventoryManagement.UI
             ApplicationConfiguration.Initialize();
             var productService = new InventoryManagement.BLL.Products.ProductService();
             var productLookupService = new InventoryManagement.BLL.Products.ProductLookupService();
-            Application.Run(new ProductsForm(productService, productLookupService));
+            var categoryService = new InventoryManagement.BLL.Categories.CategoryService();
+            var unitService = new InventoryManagement.BLL.Units.UnitService();
+            Application.Run(new MainForm(productService, productLookupService, categoryService, unitService));
         }
     }
 }

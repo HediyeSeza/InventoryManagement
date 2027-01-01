@@ -19,6 +19,7 @@ public sealed class ProductLookupRepository : IProductLookupRepository
         const string sql = """
             SELECT CategoryId, CategoryName
             FROM dbo.Categories
+            WHERE IsActive = 1
             ORDER BY CategoryName;
             """;
 
@@ -42,6 +43,7 @@ public sealed class ProductLookupRepository : IProductLookupRepository
         const string sql = """
             SELECT UnitId, UnitName, UnitSymbol
             FROM dbo.Units
+            WHERE IsActive = 1
             ORDER BY UnitName;
             """;
 
