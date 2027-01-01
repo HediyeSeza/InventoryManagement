@@ -121,13 +121,13 @@ internal static class UiFactory
     /// <summary>
     /// Creates a grid of label and input pairs: two pairs in each row.
     /// </summary>
-    public static TableLayoutPanel CreateFields()
+    public static TableLayoutPanel CreateFields(int rowCount = 1)
     {
         var fields = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
             ColumnCount = 4,
-            RowCount = 1,
+            RowCount = rowCount,
             Padding = new Padding(4),
             RightToLeft = RightToLeft.Yes,
             BackColor = Color.White
@@ -136,7 +136,11 @@ internal static class UiFactory
         fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
         fields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 105));
         fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-        fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
+        for (var row = 0; row < rowCount; row++)
+        {
+            fields.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
+        }
+
         return fields;
     }
 
@@ -145,7 +149,8 @@ internal static class UiFactory
         string labelText,
         TextBox textBox,
         int maxLength,
-        int firstColumn)
+        int firstColumn,
+        int row = 0)
     {
         var label = new Label
         {
@@ -159,8 +164,8 @@ internal static class UiFactory
         textBox.MaxLength = maxLength;
         textBox.TextAlign = HorizontalAlignment.Right;
 
-        fields.Controls.Add(label, firstColumn, 0);
-        fields.Controls.Add(textBox, firstColumn + 1, 0);
+        fields.Controls.Add(label, firstColumn, row);
+        fields.Controls.Add(textBox, firstColumn + 1, row);
     }
 
     public static Button CreateButton(string text, Color color)
